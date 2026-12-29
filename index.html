@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sood Hardware Store & Timbers</title>
+<meta name="description" content="Timber, plywood, kitchens, hardware and window glass from Sood Hardware Store & Timbers, Panchrukhi, near Palampur in Himachal Pradesh. Work out quantities, build your material list and send it to the shop.">
+<meta name="theme-color" content="#2a1810">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b81f62'/%3E%3Cpath d='M8 28V14a8 8 0 0 1 16 0v14z' fill='%23fff'/%3E%3Ccircle cx='20.500' cy='19' r='1.600' fill='%23b81f62'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elsie&family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#stock">Skip to products</a>
+<header>
+  <a class="brand" href="#top">Sood Hardware <span>& Timbers</span></a>
+  <nav aria-label="Main"><a href="#outside">House tour</a><a href="#stock">Products</a><a href="#design">3D designer</a><a href="#quality">Timber quality</a><a href="#calc">Calculator</a><a href="#visit">Visit</a></nav>
+  <a class="call" id="callTop" hidden>Call</a>
+  <button id="lang" class="lang" type="button" lang="hi">हिन्दी</button>
+  <a class="btn small" href="#list">My list <b id="count">0</b></a>
+  <details class="menu"><summary aria-label="Menu"><i></i></summary><div id="menu"></div></details>
+</header>
+
+<main id="top">
+<section class="house" id="house" aria-label="Walk through the house">
+  <div class="layer"><div class="cam" id="cam" aria-hidden="true"><picture id="front">
+    <source media="(max-aspect-ratio:3/5)" srcset="photos/house-tall.webp"><source media="(max-aspect-ratio:7/5)" srcset="photos/house-mid.webp">
+    <img src="photos/house.webp" alt="" fetchpriority="high"></picture></div></div>
+  <div class="layer top"><nav class="rooms" id="rooms" aria-label="Rooms"></nav></div>
+  <article id="outside"><div class="hold front">
+    <div class="welcome">
+      <h1>Sood Hardware Store & Timbers</h1>
+      <div><p>Everything that makes a house beautiful: doors, windows, wardrobes, handles and kitchens. Come in and look around.</p>
+      <div class="row" id="cta"><a class="btn" href="#doors">Enter the house</a></div></div>
+    </div>
+    <nav class="shelf" id="shelf" aria-label="Products"></nav>
+  </div></article>
+  <article id="doors" data-part="door"><div class="hold"><div class="plate">
+    <h2>Doors</h2><p>Teak, plywood and flush doors. Choose a design and watch the front door change.</p>
+    <div class="picks"></div>
+  </div></div></article>
+  <article id="timbers" data-part="timber"><div class="hold"><div class="plate">
+    <h2>Timber</h2><p>Good work starts with good wood. Choose a board to see its quality.</p>
+    <div class="picks"></div><div class="facts" id="facts"></div>
+  </div></div></article>
+  <article id="windows" data-part="window"><div class="hold"><div class="plate">
+    <h2>Windows</h2><p>Timber frames, glass and mesh. Pick one and open it to let the light in.</p>
+    <div class="picks"></div>
+  </div></div></article>
+  <article id="wardrobes" data-part="wardrobe"><div class="hold"><div class="plate">
+    <h2>Wardrobes</h2><p>Plywood dressed in sunmica. Choose a colour and see it on the shutters.</p>
+    <div class="picks"></div>
+  </div></div></article>
+  <article id="handles" data-part="handle"><div class="hold"><div class="plate">
+    <h2>Handles</h2><p>The part of the house you touch every day. Try each one.</p>
+    <div class="picks"></div>
+  </div></div></article>
+  <article id="kitchen" data-part="kitchen"><div class="hold"><div class="plate">
+    <h2>Kitchens</h2><p>Fancy kitchens with baskets, glass shutters and matching handles.</p>
+    <div class="picks"></div>
+  </div></div></article>
+</section>
+
+<div id="stock">
+  <section class="band intro dark m-green"><h2>Everything, one by one</h2>
+  <p class="lead">Prefer a simple list? Every product has its own section here. Tap one to jump to it, then tap a design to see it large.</p>
+  <div id="index" class="index"></div>
+  <p class="tip">Pictures show the design. The real colour can look a little different in the shop.</p></section>
+  <nav id="shopNav" aria-label="Products"></nav>
+  <div id="sections"></div>
+</div>
+
+<section id="design" class="band dark m-walnut">
+  <div class="head"><div><h2>Make it your own</h2>
+  <p class="lead">Choose the colour, handles and glass, open the shutters, then send your design to the shop for a price.</p></div>
+  <div class="tabs" role="group" aria-label="What to design" id="modes"></div></div>
+  <div class="studio">
+    <div class="view">
+      <div id="view3d" tabindex="0" role="img" aria-label="3D view of your design. Use the arrow keys to turn it."></div>
+      <div class="tray"><button type="button" class="btn" id="open3d" aria-pressed="false">Open shutters</button><span><button type="button" data-turn="-0.35" aria-label="Turn left">←</button><button type="button" data-turn="0.35" aria-label="Turn right">→</button><button type="button" data-zoom="0.85" aria-label="Zoom out">−</button><button type="button" data-zoom="1.18" aria-label="Zoom in">+</button></span></div>
+    </div>
+    <div class="panel"><div id="opts"></div><button type="button" class="btn" id="addDesign">Add this design to my list</button><p class="fine">Colours on screen are a guide. Match them with samples at the shop.</p></div>
+  </div>
+  <h3 class="sub">Start from a ready design</h3>
+  <div id="presets" class="presets"></div>
+</section>
+
+<section id="quality" class="band m-plaster">
+  <h2>Know your timber</h2>
+  <p class="lead">Each wood has its own strength, weight and life. Match the wood to the job, and check it before you buy.</p>
+  <div id="woods" class="woods"></div>
+  <h3 class="sub">Six checks for good quality wood</h3>
+  <ul class="checks">
+    <li><b>Dry</b><span>Properly seasoned wood feels light for its size and is not cold or damp to touch.</span></li>
+    <li><b>Straight</b><span>Look along the edge. It should not bend, twist or cup.</span></li>
+    <li><b>Heartwood</b><span>The darker inner wood lasts longest. Pale sapwood is weaker against termites.</span></li>
+    <li><b>Tight grain</b><span>Close, even lines running along the board mean better strength.</span></li>
+    <li><b>Few knots</b><span>Small firm knots are fine. Avoid loose, black or large ones.</span></li>
+    <li><b>No holes or cracks</b><span>Tiny round holes or fine dust are signs of insects.</span></li>
+  </ul>
+  <p class="fine">Life shown is for untreated heartwood in open ground tests, from the classes in Indian Standard IS 401:2001. Wood kept dry inside a house normally lasts much longer. Ask the shop which woods and grades are in stock.</p>
+</section>
+
+<section id="kits" class="band dark m-green">
+  <h2>What are you making?</h2>
+  <p class="lead">Add everything for the job in one tap, then change the quantities in your list.</p>
+  <div id="kitlist" class="kits"></div>
+</section>
+
+<section id="calc" class="band m-bench">
+  <h2>Know how much to buy</h2>
+  <p class="lead">Quick estimates before you come in. The shop will confirm final sizes with you.</p>
+  <div class="tools">
+    <form id="cft">
+      <h3>Timber in cubic feet</h3>
+      <div class="fields">
+        <label>Length (ft)<input id="tl" type="number" inputmode="decimal" min="0.1" step="any" value="8" required></label>
+        <label>Width (in)<input id="tw" type="number" inputmode="decimal" min="0.1" step="any" value="4" required></label>
+        <label>Thickness (in)<input id="tt" type="number" inputmode="decimal" min="0.1" step="any" value="2" required></label>
+        <label>Pieces<input id="tn" type="number" inputmode="numeric" min="1" step="1" value="10" required></label>
+      </div>
+      <p class="out" aria-live="polite"><b id="tout"></b></p>
+      <button class="btn">Add to my list</button>
+    </form>
+    <form id="sheets">
+      <h3>Plywood sheets</h3>
+      <div class="fields">
+        <label>Area to cover (sq ft)<input id="pa" type="number" inputmode="decimal" min="0.1" step="any" value="120" required></label>
+        <label>Sheet size<select id="ps"><option value="8x4">8 × 4 ft</option><option value="7x4">7 × 4 ft</option><option value="6x4">6 × 4 ft</option><option value="7x3">7 × 3 ft</option><option value="6x3">6 × 3 ft</option></select></label>
+        <label>Thickness<select id="pt"><option>4 mm</option><option>6 mm</option><option>9 mm</option><option>12 mm</option><option selected>18 mm</option><option>25 mm</option></select></label>
+        <label>Extra for cutting (%)<input id="pw" type="number" inputmode="numeric" min="0" max="100" step="any" value="10" required></label>
+      </div>
+      <p class="out" aria-live="polite"><b id="pout"></b></p>
+      <button class="btn">Add to my list</button>
+    </form>
+  </div>
+</section>
+
+<section id="list" class="band dark m-rose">
+  <div class="split">
+    <div>
+      <h2>Your material list</h2>
+      <p class="lead">Send it to the shop to ask for price and availability, or show it at the counter. It stays saved on this phone or computer.</p>
+      <ol class="steps">
+        <li><b>Choose</b><span>Tap a design, pick the size and finish, and add it.</span></li>
+        <li><b>Send</b><span>Your whole list goes to the shop in one WhatsApp message.</span></li>
+        <li><b>Confirm</b><span>The shop checks the stock and tells you the price.</span></li>
+      </ol>
+    </div>
+    <div class="slip">
+      <ul id="lines"></ul>
+      <p id="empty">Your list is empty. <a href="#stock">Pick from the products</a> or use the calculator.</p>
+      <label>Your name<input id="who" autocomplete="name"></label>
+      <label>Note for the shop<textarea id="note" rows="2" placeholder="Sizes, brand, delivery area"></textarea></label>
+      <div class="row"><button class="btn" id="send">Send on WhatsApp</button><button class="btn line" id="copy">Copy list</button><button class="link" id="clear">Clear list</button></div>
+      <p id="msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="band faq m-marble">
+  <h2>Common questions</h2>
+  <div id="faq"></div>
+</section>
+
+<section id="visit" class="band dark">
+  <h2>Come and see the material</h2>
+  <p class="lead">Check the grain, feel the finish and compare grades side by side before you decide.</p>
+  <dl id="info"></dl>
+</section>
+</main>
+<div class="dock" id="dock"></div>
+<dialog id="shop" aria-labelledby="pickName">
+  <button type="button" class="shut" id="pickShut" aria-label="Close this design">×</button>
+  <div class="view"><img id="photo" alt="" width="640" height="640"><div id="live" tabindex="0" role="img" aria-label="3D view. Use the arrow keys to turn it." hidden></div><div id="views" role="group" aria-label="Pictures of this design"></div></div>
+  <div class="pbody"><div id="pickInfo"></div><div class="buy"><div class="qty"><button type="button" id="less" aria-label="One less">−</button><output id="qty">1</output><button type="button" id="more" aria-label="One more">+</button></div><button type="button" class="btn" id="pickAdd">Add to my list</button></div></div>
+</dialog>
+<div id="toast" role="status"></div>
+<footer id="details">
+  <div class="cols">
+    <div class="about"><strong>Sood Hardware Store & Timbers</strong><p>Timber, plywood, kitchens, hardware and glass for your home, all in one shop.</p><div class="row" id="footCall"></div></div>
+    <div class="wide"><h2>Products</h2><ul id="footProducts"></ul></div>
+    <div><h2>Explore</h2><ul><li><a href="#outside">House tour</a></li><li><a href="#design">3D designer</a></li><li><a href="#quality">Timber quality</a></li><li><a href="#kits">Kits</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="#calc">Calculator</a></li><li><a href="#list">My list</a></li><li><a href="#questions">Common questions</a></li><li><a href="#visit">Visit</a></li></ul></div>
+    <div><h2>Contact</h2><ul id="footContact"></ul></div>
+  </div>
+  <div class="base"><span id="copy2"></span><span>Pictures are computer-made to show designs.</span><a href="#top">Back to top</a></div>
+</footer>
+<script src="details.js"></script>
+<script src="hindi.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js" integrity="sha384-Lwojr+0fOVR25P8bdL6E0T2dv0q0ZT4Yy2Ia1dGOz6b5jLSzWZkdqlw0cKTQYKzT" crossorigin="anonymous"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
